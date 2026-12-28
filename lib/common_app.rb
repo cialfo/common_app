@@ -1,3 +1,4 @@
+require 'json'
 require 'rest-client'
 require 'savon'
 require 'require_all'
