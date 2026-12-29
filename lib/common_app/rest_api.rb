@@ -21,14 +21,12 @@ module CommonApp
 
     private
 
+    # A timeout, or an HTTP error with an empty or non-JSON body, has no error details to return,
+    # so the original exception is raised.
     def get_exception(e)
-      if e.try(:response).present?
-       JSON.parse(e.response)
-      elsif e.present?
-        e['Message'] || {}
-      else
-        {}
-      end
+      JSON.parse(e.response.to_s)
+    rescue JSON::ParserError
+      raise e
     end
 
     def parse_response
